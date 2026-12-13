@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
@@ -16,6 +17,9 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+
+if TYPE_CHECKING:
+    from app.models.department import Department
 
 
 class User(Base):
@@ -82,6 +86,6 @@ class User(Base):
         nullable=False,
     )
 
-    department: Mapped[Department | None] = relationship(
+    department: Mapped["Department | None"] = relationship(
         back_populates="users",
     )

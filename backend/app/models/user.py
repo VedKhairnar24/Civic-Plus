@@ -19,6 +19,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
 if TYPE_CHECKING:
+    from app.models.complaint import Complaint
     from app.models.department import Department
 
 
@@ -88,4 +89,9 @@ class User(Base):
 
     department: Mapped["Department | None"] = relationship(
         back_populates="users",
+    )
+
+    complaints: Mapped[list["Complaint"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
     )

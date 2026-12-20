@@ -1,3 +1,4 @@
+from app.models.assignment import Assignment
 from app.models.complaint import Complaint
 from app.models.complaint_image import ComplaintImage
 from app.models.department import Department
@@ -8,4 +9,5 @@ __all__ = [
     "Department",
     "Complaint",
     "ComplaintImage",
+    "Assignment",
 ]

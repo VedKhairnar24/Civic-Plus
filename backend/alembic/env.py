@@ -10,6 +10,7 @@ from app.models import (
     Complaint,
     ComplaintImage,
     Department,
+    Notification,
     StatusHistory,
     User,
 )

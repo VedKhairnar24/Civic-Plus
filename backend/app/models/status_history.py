@@ -34,8 +34,11 @@ class StatusHistory(Base):
             "'assigned', 'in_progress', 'resolved', 'rejected', 'reopened')",
             name="ck_status_history_new_status"
         ),
-        Index("ix_status_history_complaint_id", "complaint_id"),
-        Index("ix_status_history_created_at", "created_at"),
+        Index(
+            "ix_status_history_complaint_created_at",
+            "complaint_id",
+            "created_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(

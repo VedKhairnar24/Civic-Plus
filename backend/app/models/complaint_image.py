@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Uuid, func
+from sqlalchemy import BigInteger, DateTime, ForeignKey, String, Text, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -26,7 +26,7 @@ class ComplaintImage(Base):
     )
 
     storage_key: Mapped[str] = mapped_column(
-        String(500),
+        Text,
         nullable=False
     )
 
@@ -41,7 +41,7 @@ class ComplaintImage(Base):
     )
 
     file_size_bytes: Mapped[int] = mapped_column(
-        Integer,
+        BigInteger,
         nullable=False
     )
 

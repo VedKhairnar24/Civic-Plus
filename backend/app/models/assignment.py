@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Index, Uuid, func
+from sqlalchemy import DateTime, ForeignKey, Index, Uuid, func, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -24,6 +24,12 @@ class Assignment(Base):
         Index(
             "ix_assignments_staff_id",
             "staff_id"
+        ),
+        Index(
+            "uq_assignments_active_complaint",
+            "complaint_id",
+            unique=True,
+            postgresql_where=text("ended_at IS NULL"),
         ),
     )
 

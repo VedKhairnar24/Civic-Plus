@@ -1,5 +1,11 @@
 from app.models.complaint import Complaint
+from app.models.complaint_image import ComplaintImage
 from app.models.department import Department
 from app.models.user import User
 
-__all__ = ["User", "Department", "Complaint"]
+__all__ = [
+    "User",
+    "Department",
+    "Complaint",
+    "ComplaintImage",
+]

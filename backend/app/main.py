@@ -2,6 +2,7 @@ from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.api.v1.endpoints.auth import router as auth_router
 from app.core.config import settings
 from app.db.session import get_db
 
@@ -10,6 +11,12 @@ app = FastAPI(
     description="An Intelligent Civic Issue Reporting and Public Grievance Management System",
     version="1.0.0",
     debug=settings.DEBUG,
+)
+
+# API v1 routers
+app.include_router(
+    auth_router,
+    prefix=settings.API_V1_PREFIX,
 )
 
 

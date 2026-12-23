@@ -2,9 +2,13 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.security import hash_password
+from app.core.security import (
+    create_access_token,
+    hash_password,
+    verify_password,
+)
 from app.models.user import User
-from app.schemas.user import UserRegister
+from app.schemas.user import UserLogin, UserRegister
 
 
 def register_user(db: Session, user_data: UserRegister) -> User:
@@ -38,3 +42,22 @@ def register_user(db: Session, user_data: UserRegister) -> User:
         raise ValueError("Email is already registered.")
 
     return user
+
+
+def login_user(db: Session, user_data: UserLogin) -> str:
+    email = str(user_data.email).strip().lower()
+
+    user = db.scalar(
+        select(User).where(User.email == email)
+    )
+
+    if not user or not verify_password(
+        user_data.password,
+        user.password_hash,
+    ):
+        raise ValueError("Invalid email or password.")
+
+    if not user.is_active:
+        raise ValueError("Account is inactive.")
+
+    return create_access_token(str(user.id))
